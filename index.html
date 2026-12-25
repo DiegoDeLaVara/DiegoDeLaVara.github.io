@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diego de la Vara Vazquez: software portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Computer science student at the University of Arkansas. Business software, trading and forecasting systems, multiplayer games and local AI tools, with what worked and what didn't.">
+<meta property="og:title" content="Diego de la Vara Vazquez: software portfolio">
+<meta property="og:description" content="Business software, trading and forecasting systems, multiplayer games and local AI tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://diegodelavara.github.io/">
+<meta property="og:image" content="https://diegodelavara.github.io/img/rubble-rush.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="me" href="#top">Diego de la Vara</a>
+    <span><a href="#work">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a></span>
+  </nav>
+  <div class="intro" id="top">
+    <h1>Diego de la Vara Vazquez</h1>
+    <div>
+      <p class="lead">I'm a computer science student who builds software people use: a restoration company's CRM, trading and forecasting systems, multiplayer games and a private AI coding assistant. I'm looking for a software job.</p>
+      <p class="facts">University of Arkansas, B.S. expected May 2028. GPA 4.0. Fluent in English and Spanish.</p>
+      <p class="btns"><a class="btn" href="#work">See projects</a><a class="btn line" href="https://github.com/DiegoDeLaVara">GitHub</a></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<ul class="index" aria-label="Featured projects">
+  <li><a href="#crm"><b>Restoration CRM</b>Daily operations software for a working business</a></li>
+  <li><a href="#trading"><b>Trading systems</b>Stock bots tested with simulated money</a></li>
+  <li><a href="#forecasting"><b>Sports forecasting</b>Models tested against real market prices</a></li>
+  <li><a href="#rubble-rush"><b>Rubble Rush</b>Multiplayer game where every building breaks</a></li>
+  <li><a href="#jarviz"><b>Jarviz</b>AI coding assistant that runs offline</a></li>
+</ul>
+
+<div id="work">
+<section class="project" id="crm">
+  <div class="text">
+    <h2>Restoration CRM</h2>
+    <p class="sum">I took over the web app that runs my family's property restoration office in Austin, and I'm making it safer and easier to use.</p>
+    <dl>
+      <dt>Problem</dt><dd>The app covers jobs, crews, equipment, estimates and contracts. It had grown to about 61,000 lines, and its screens had become crowded and inconsistent.</dd>
+      <dt>My work</dt><dd>I redesigned the sign-in page and 10 more areas, fixed over a dozen bugs, and hardened how pages display text that users enter.</dd>
+      <dt>Key decision</dt><dd>My first mockup reorganized the app. The owner told me he no longer knew where things were, so I kept his layout and every option, and changed only how it looks and reads.</dd>
+      <dt>Status</dt><dd>The security fixes and new sign-in are live. The other screens are in a development version while the owner approves them one by one.</dd>
+    </dl>
+    <p class="tech">JavaScript, HTML, CSS, SQL, Supabase</p>
+    <p class="note">The code and data are private.</p>
+  </div>
+  <figure>
+    <div class="board" role="img" aria-label="Simplified illustration of a job board with three jobs and their next actions">
+      <div class="bar"><b>Reconstruction</b><span>Mitigation</span><span>Mold</span></div>
+      <div class="counts"><span><b>3</b> open</span><span><b>1</b> overdue</span><span><b>1</b> due today</span></div>
+      <div class="job"><b>Job A</b><span>Order kitchen cabinets</span><em class="late">2 days overdue</em></div>
+      <div class="job"><b>Job B</b><span>Meet the drywall crew</span><em class="today">Due today</em></div>
+      <div class="job"><b>Job C</b><span>Client picks tile and paint</span><em>3 days left</em></div>
+    </div>
+    <figcaption>Simplified illustration of the job board, with made-up jobs.</figcaption>
+  </figure>
+</section>
+
+<section class="project" id="trading">
+  <div class="text">
+    <h2>Trading systems</h2>
+    <p class="sum">I built stock-trading bots and the testing tools behind them. They trade a practice account with simulated money.</p>
+    <dl>
+      <dt>Daily stock bot</dt><dd>It backtests eight published strategies on each stock, picks the one that held up in both an earlier and a later period, then trades once a day with a stop-loss and a fixed risk limit.</dd>
+      <dt>Day-trade basket</dt><dd>Twelve strategies across five markets share one account. Steadier strategies get more weight, and every position closes before the market does.</dd>
+      <dt>Reality check</dt><dd>The basket's backtest looked excellent, but I had picked its parts after seeing the data. The practice account, which also ran an earlier strategy, gained about 1% from October to December 2026. A separate set of breakout strategies lost $1,736 over 184 simulated trades.</dd>
+      <dt>Avoiding luck</dt><dd>I also tracked about 5,450 rule sets on new data only. With that many, some look good by chance, so I set the bar for promotion high enough that luck alone should almost never pass it.</dd>
+      <dt>Status</dt><dd>Paused since December 2026. None of it has shown enough evidence to trade real money.</dd>
+    </dl>
+    <p class="tech">Python, pandas, Alpaca API, Windows Task Scheduler</p>
+    <p class="note">The code is private.</p>
+  </div>
+  <figure>
+    <div class="chart">
+      <h3>Combining strategies helped more than finding one good one</h3>
+      <p class="key one">Return for the risk taken (Sharpe ratio), higher is better</p>
+      <div id="sharpe"></div>
+    </div>
+    <figcaption>Daily stock bot backtest, 2016 to 2026, on data not used to choose the strategies. The stock baskets are flattered by hindsight, because the list includes companies already known to have done well. The ETF-only basket avoids that, and it trailed simply holding the S&amp;P 500.</figcaption>
+  </figure>
+</section>
+
+<section class="project" id="forecasting">
+  <div class="text">
+    <h2>Sports forecasting</h2>
+    <p class="sum">I built probability models for tennis, basketball and soccer, then tested whether they could beat real prediction-market prices. They mostly couldn't.</p>
+    <dl>
+      <dt>Approach</dt><dd>Ratings and machine-learning models trained only on earlier games, then scored on later ones, so no future information leaks in.</dd>
+      <dt>Result</dt><dd>The tennis model was well calibrated, but across 5,500 matches the market was sharper: log-loss 0.594 against my 0.612 (lower is better). In soccer the model beat a base-rate guess on 24,007 matches, 1.003 against 1.069.</dd>
+      <dt>Lesson</dt><dd>An early test showed an 18% return on 540 matches. The larger sample erased it, so I stopped trusting small samples.</dd>
+      <dt>Data quality</dt><dd>I found that a live score field meant something different from what the code assumed. I fixed it, versioned the rules, and kept the earlier results out of the analysis.</dd>
+    </dl>
+    <p class="tech">Python, XGBoost, scikit-learn, pandas, GitHub Actions</p>
+    <p class="links"><a href="https://github.com/DiegoDeLaVara/tennis-edge">Tennis code</a><a href="https://github.com/DiegoDeLaVara/nba-edge">Basketball code</a><a href="https://github.com/DiegoDeLaVara/soccer-edge">Soccer code</a></p>
+  </div>
+  <figure>
+    <div class="chart">
+      <h3>When the model says 22%, it happens 22% of the time</h3>
+      <p class="key"><span class="k1">Model's win chance</span><span class="k2">Actual win rate</span></p>
+      <div id="bars"></div>
+    </div>
+    <figcaption>Live tennis win probability, tested on 1.02 million points from Grand Slam matches, 2015 to 2024. Data: Jeff Sackmann / Tennis Abstract, CC BY-NC-SA 4.0.</figcaption>
+  </figure>
+</section>
+
+<section class="project wide" id="rubble-rush">
+  <figure>
+    <img src="img/rubble-rush.webp" width="1865" height="626" alt="A city street in Rubble Rush with a tower on fire and a building tilting over">
+  </figure>
+  <div class="text">
+    <h2>Rubble Rush</h2>
+    <p class="sum">A multiplayer Roblox game where every building can be knocked down, across eight zones.</p>
+    <dl>
+      <dt>Hard part</dt><dd>Buildings have to collapse believably without slowing the game. The server tracks which blocks hold up which, and drops whatever loses its support. Each player's device simulates its own loose rubble.</dd>
+      <dt>Fair play</dt><dd>The server checks every request from a player's device and decides damage and money.</dd>
+      <dt>Testing</dt><dd>I use an automated test bot that plays all eight zones and reports speed and errors. One full run covered 26 tool trials with no recorded errors, but low frame rates in the heaviest zones, which is the next thing to improve.</dd>
+      <dt>Status</dt><dd>In development, with 155 commits since November 2026.</dd>
+    </dl>
+    <p class="tech">Luau, Roblox Studio, Rojo, Blender</p>
+  </div>
+</section>
+
+<section class="project" id="jarviz">
+  <div class="text">
+    <h2>Jarviz</h2>
+    <p class="sum">A coding assistant that runs entirely on an ordinary laptop, so private code never leaves it.</p>
+    <dl>
+      <dt>What it does</dt><dd>It reads a project, edits files, runs the tests and tries again when they fail. Commands need approval, and its file edits can be undone.</dd>
+      <dt>What I measured</dt><dd>I graded its work with hidden tests it never saw. In one check, 17 of 20 results that passed the project's own tests still broke a rule in the request.</dd>
+      <dt>What changed</dt><dd>The app now says "Tests pass, check the result" instead of claiming success. Ideas that didn't improve the scores stay switched off.</dd>
+    </dl>
+    <p class="tech">JavaScript, Node.js, SQLite, local language models</p>
+  </div>
+  <figure><img src="img/jarviz.webp" width="1160" height="860" loading="lazy" alt="Jarviz start screen with a sessions sidebar and suggested tasks"></figure>
+</section>
+</div>
+
+<section class="more">
+  <h2>More projects</h2>
+  <div class="cards">
+    <article>
+      <img src="img/ripshift.webp" width="1400" height="637" loading="lazy" alt="Ripshift home screen with a blocky character holding a stapler gun">
+      <h3>Ripshift</h3>
+      <p>A shooter prototype where teams blast their own way through a building. It has four modes, computer-controlled players to fill empty seats, and tracking to learn whether people want a second match.</p>
+      <p class="tech">Luau, Python, Blender</p>
+    </article>
+    <article>
+      <img src="img/open-throttle.webp" width="920" height="438" loading="lazy" alt="Light blue sports car with a large rear wing">
+      <h3>Open Throttle</h3>
+      <p>A driving game prototype with custom suspension and tire physics, drifting, crash damage and a mod shop. Each driver's device runs its own car, and the server checks the results.</p>
+      <p class="tech">Luau, Python, Blender</p>
+    </article>
+    <article>
+      <div class="photon" aria-hidden="true"><div><b>Red</b><i></i><i></i><i></i></div><div><b>Green</b><i></i><i></i><i></i></div></div>
+      <h3>Photon laser tag</h3>
+      <p>A course project by a team of five. The web app signs up players, talks to laser tag equipment over the network, and shows live scores with a timer and music.</p>
+      <p class="tech">Python, Flask, PostgreSQL, UDP</p>
+    </article>
+  </div>
+  <h3 class="sub">Other coursework</h3>
+  <ul class="course">
+    <li><b>Carnival and bridge simulators</b>Java threads coordinated with semaphores</li>
+    <li><b>GCD calculator</b>Digital hardware in VHDL, running on an FPGA board</li>
+    <li><b>Ms. Pac-Man</b>The same game built in Java, JavaScript and Python</li>
+  </ul>
+</section>
+
+<section class="ai">
+  <h2>How I work with AI</h2>
+  <p>I worked on all five featured projects and both game prototypes with AI coding agents, mainly Claude Code and Codex. They wrote much of the code and made much of the game art. I choose what to build, set the requirements, make the trade-offs and decide what is good enough to ship. The numbers on this page, including the disappointing ones, come from real test runs.</p>
+</section>
+
+<section class="back" id="background">
+  <h2>Background</h2>
+  <div class="cols">
+    <div><h3>Education</h3>
+      <p><b>University of Arkansas</b><br>B.S. in Computer Science, expected May 2028<br>GPA 4.0</p></div>
+    <div><h3>Experience</h3>
+      <p><b>PuroClean, Austin</b><br>CRM development, since December 2026<br>Restoration crew, seasonal, 2021 to 2024</p>
+      <p><b>Chuy's</b><br>Line cook, since 2025, alongside full-time study</p></div>
+    <div><h3>Skills</h3>
+      <p><b>Languages</b><br>Python, JavaScript, Java, C++, Luau, SQL</p>
+      <p><b>Tools</b><br>Git, GitHub Actions, PostgreSQL, Supabase, Flask, Node.js, Blender</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p>I'm looking for a software job, and I'd be glad to walk you through any of these projects, including the private ones.</p>
+  <p class="btns"><a class="btn" href="mailto:dd048@uark.edu">dd048@uark.edu</a><a class="btn line" href="https://github.com/DiegoDeLaVara">GitHub</a></p>
+</footer>
+<script src="chart.js"></script>
+</body>
+</html>
