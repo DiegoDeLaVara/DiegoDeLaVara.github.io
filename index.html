@@ -36,7 +36,7 @@
 <main>
 <ul class="index" aria-label="Featured projects">
   <li><a href="#crm"><b>Restoration CRM</b>Daily operations software for a working business</a></li>
-  <li><a href="#trading"><b>Trading systems</b>Stock bots tested with simulated money</a></li>
+  <li><a href="#trading"><b>Trading systems</b>Futures, stock and arbitrage bots, tested on paper</a></li>
   <li><a href="#forecasting"><b>Sports forecasting</b>Models tested against real market prices</a></li>
   <li><a href="#rubble-rush"><b>Rubble Rush</b>Multiplayer game where every building breaks</a></li>
   <li><a href="#jarviz"><b>Jarviz</b>AI coding assistant that runs offline</a></li>
@@ -71,18 +71,29 @@
 <section class="project" id="trading">
   <div class="text">
     <h2>Trading systems</h2>
-    <p class="sum">I built stock-trading bots and the testing tools behind them. They trade a practice account with simulated money.</p>
+    <p class="sum">I built bots for futures, stocks and prediction markets, plus the tools that test them. All of them trade with simulated money.</p>
     <dl>
-      <dt>Daily stock bot</dt><dd>It backtests eight published strategies on each stock, picks the one that held up in both an earlier and a later period, then trades once a day with a stop-loss and a fixed risk limit.</dd>
-      <dt>Day-trade basket</dt><dd>Twelve strategies across five markets share one account. Steadier strategies get more weight, and every position closes before the market does.</dd>
-      <dt>Reality check</dt><dd>The basket's backtest looked excellent, but I had picked its parts after seeing the data. The practice account, which also ran an earlier strategy, gained about 1% from October to December 2026. A separate set of breakout strategies lost $1,736 over 184 simulated trades.</dd>
+      <dt>Futures plan</dt><dd>My best result. It trades Nasdaq-100 micro futures with trend and breakout rules, a stop-loss on breakouts, and no overnight positions. In 10 years of backtests it made money after costs in both the earlier and later halves, and it was ahead in simulated trading too.</dd>
+      <dt>Stock bots</dt><dd>One trades daily, using strategies that held up in both an earlier and a later period. The other is a day-trade basket: 12 strategies across five markets, with more weight on the steadier ones.</dd>
+      <dt>Arbitrage bot</dt><dd>It watches the same event on two prediction markets and buys both sides when the prices leave a gap larger than the fees. It works, but the gaps were too small to be worth real money.</dd>
       <dt>Avoiding luck</dt><dd>I also tracked about 5,450 rule sets on new data only. With that many, some look good by chance, so I set the bar for promotion high enough that luck alone should almost never pass it.</dd>
-      <dt>Status</dt><dd>Paused since December 2026. None of it has shown enough evidence to trade real money.</dd>
+      <dt>Status</dt><dd>Paused since December 2026. A few months of simulated trading isn't enough evidence to risk real money.</dd>
     </dl>
-    <p class="tech">Python, pandas, Alpaca API, Windows Task Scheduler</p>
+    <p class="tech">Python, pandas, C#, NinjaTrader, Alpaca API, WebSockets</p>
     <p class="note">The code is private.</p>
   </div>
   <figure>
+    <table>
+      <caption>Simulated trading, autumn 2026</caption>
+      <thead><tr><th scope="col">System</th><th scope="col">Trades</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Futures plan</th><td>59</td><td>+$10,838</td></tr>
+        <tr><th scope="row">Day-trade basket account</th><td>&ndash;</td><td>+$976</td></tr>
+        <tr><th scope="row">Arbitrage bot</th><td>68</td><td>+$43</td></tr>
+        <tr><th scope="row">Breakout watchlist</th><td>184</td><td>&minus;$1,736</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Futures: October 8 to November 24, one contract per trade, with a $2,677 worst drop along the way. The basket used a $100,000 practice account that also ran an earlier strategy.</p>
     <div class="chart">
       <h3>Combining strategies helped more than finding one good one</h3>
       <p class="key one">Return for the risk taken (Sharpe ratio), higher is better</p>
